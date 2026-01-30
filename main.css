@@ -1,0 +1,339 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Lora:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.app-wrapper {
+    background-color: #ffffff;
+    width: 640px;
+    height: 1136px;
+    padding: 80px 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.brand-header {
+    font-family: 'Montserrat', sans-serif;
+    color: #ff9735;
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    margin-bottom: 100px;
+    transform: scaleY(1.10);
+    text-align: center;
+}
+
+.welcome-section {
+    margin-bottom: 60px;
+}
+
+.greeting-text {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #6a6a6a;
+    font-size: 68px;
+    font-weight: 450;
+    line-height: 1.1;
+    margin-bottom: 60px;
+}
+
+.tagline {
+    color: #ff9735;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 140px;
+}
+
+.section-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #6a6a6a;
+    font-size: 40px;
+    font-weight: 450;
+    margin-bottom: 15px;
+}
+
+.section-heading.success-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #48bb78;
+    font-weight: 600;
+}
+
+.instruction-text {
+    color: #6a6a6a;
+    font-size: 15px;
+    margin-bottom: 50px;
+    font-style: italic;
+}
+
+.phone-form {
+    width: 100%;
+}
+
+.phone-input-wrapper {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 60px;
+}
+
+.country-selector {
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid #d0d0d0;
+    padding: 14px 8px;
+    font-size: 16px;
+    width: 85px;
+    cursor: pointer;
+    outline: none;
+    color: #6a6a6a;
+    font-weight: 500;
+}
+
+.country-selector option {
+    background-color: #ffffff;
+    color: #5a5a5a;
+}
+
+.phone-input {
+    flex: 1;
+    border: none;
+    border-bottom: 2px solid #d0d0d0;
+    padding: 14px 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border-bottom-color 0.3s ease;
+    background-color: transparent;
+}
+
+.phone-input:focus {
+    border-bottom-color: #ff9735;
+}
+
+.phone-input::placeholder {
+    color: #c5c5c5;
+    font-size: 15px;
+}
+
+.alert-message {
+    color: #e53e3e;
+    font-size: 14px;
+    margin-top: -45px;
+    margin-bottom: 25px;
+    font-style: italic;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.alert-message.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.registration-form {
+    width: 100%;
+}
+
+.field-container {
+    margin-bottom: 45px;
+}
+
+.field-label {
+    color: #8a8a8a;
+    font-size: 15px;
+    font-weight: 400;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.text-input {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid #d0d0d0;
+    padding: 14px 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border-bottom-color 0.3s ease;
+    background-color: transparent;
+}
+
+.text-input:focus {
+    border-bottom-color: #ff9735;
+}
+
+.text-input::placeholder {
+    color: #c5c5c5;
+    font-size: 15px;
+}
+
+.text-input:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+.date-fields {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 0;
+}
+
+.date-part {
+    flex: 1;
+}
+
+.validation-error {
+    color: #e53e3e;
+    font-size: 13px;
+    margin-top: 8px;
+    font-style: italic;
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.validation-error.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.checkbox-input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.checkbox-label {
+    color: #6a6a6a;
+    font-size: 14px;
+    cursor: pointer;
+    font-style: italic;
+}
+
+.details-card {
+    background-color: #fafafa;
+    border: 1px solid #d1d1d1;
+    border-radius: 12px;
+    padding: 20px 35px;
+    margin-bottom: 10px;
+}
+
+.detail-row {
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.detail-row:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.detail-label {
+    color: #6a6a6a;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.detail-value {
+    color: #5a5a5a;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.submit-btn {
+    width: 100%;
+    border: none;
+    border-radius: 50px;
+    padding: 20px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    background-color: #ff9735;
+    color: #ffffff;
+    border: 2px solid #ff9735;
+}
+
+.submit-btn:hover {
+    background-color: #e85a28;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.secondary-btn {
+    margin-top: 10px;
+}
+
+.page-footer {
+    text-align: center;
+    color: #6a6a6a;
+    font-size: 18px;
+    margin-top: auto;
+    padding-top: 40px;
+    padding-bottom: 30px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.page-footer a {
+    color: #5a7fc7;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.page-footer a:hover {
+    color: #4a6fb0;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 0;
+        background-color: #ffffff;
+    }
+    
+    .app-wrapper {
+        width: 100vw;
+        height: 100vh;
+        min-height: 1136px;
+        box-shadow: none;
+    }
+}
+
+.content-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}

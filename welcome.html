@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MULAH Loyalty Portal</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <main class="app-wrapper">
+        <section class="content-area">
+            <header class="brand-header">MULAH</header>
+            
+            <div class="welcome-section">
+                <h1 class="greeting-text">Hello,<br>Welcome !</h1>
+                <p class="tagline">Check Your Loyalty Points & Rewards</p>
+            </div>
+
+            <form class="phone-form" id="phoneForm" onsubmit="return false;">
+                <div class="phone-input-wrapper">
+                    <select class="country-selector" id="countryCode" aria-label="Country code">
+                        <option value="+60">+60</option>
+                    </select>
+                    <input 
+                        type="tel" 
+                        class="phone-input" 
+                        id="phoneNumber" 
+                        placeholder="Enter your mobile number" 
+                        maxlength="11"
+                        aria-label="Phone number"
+                    >
+                </div>
+
+                <div class="alert-message" id="alertBox" role="alert">
+                    Phone number not found. Please try +60173527250
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Check Loyalty Points
+                </button>
+            </form>
+        </section>
+
+        <footer class="page-footer">
+            Powered by <a href="https://www.mulahrewards.com/" target="_blank" rel="noopener">MulahRewards.com</a>
+        </footer>
+    </main>
+
+    <script>
+        (function() {
+            const form = document.getElementById('phoneForm');
+            const phoneField = document.getElementById('phoneNumber');
+            const alert = document.getElementById('alertBox');
+            const submitButton = document.getElementById('submitBtn');
+
+            phoneField.addEventListener('input', (e) => {
+                e.target.value = e.target.value.replace(/\D/g, '');
+                hideAlert();
+            });
+
+            phoneField.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') validateAndProceed();
+            });
+
+            submitButton.addEventListener('click', validateAndProceed);
+
+            function validateAndProceed() {
+                const phoneValue = phoneField.value.trim();
+                
+                if (phoneValue === '') {
+                    showAlert('Please enter your phone number');
+                    return;
+                }
+                
+                if (!/^\d+$/.test(phoneValue)) {
+                    showAlert('Please enter only numbers');
+                    return;
+                }
+                
+                const validNumber = phoneValue === '0173527250' || phoneValue === '173527250';
+                
+                if (validNumber) {
+                    const formattedPhone = '+60173527250';
+                    sessionStorage.setItem('phone', formattedPhone);
+                    
+                    const userKey = 'user_' + formattedPhone;
+                    const existingUser = localStorage.getItem(userKey);
+                    
+                    if (existingUser) {
+                        const userInfo = JSON.parse(existingUser);
+                        sessionStorage.setItem('name', userInfo.name);
+                        sessionStorage.setItem('birthday', userInfo.birthday);
+                        sessionStorage.setItem('email', userInfo.email);
+                        window.location.href = 'registered.html';
+                    } else {
+                        window.location.href = 'register.html';
+                    }
+                } else {
+                    showAlert('Phone number not found.');
+                }
+            }
+
+            function showAlert(message) {
+                alert.textContent = message;
+                alert.classList.add('visible');
+            }
+
+            function hideAlert() {
+                alert.classList.remove('visible');
+            }
+        })();
+    </script>
+</body>
+</html>

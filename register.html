@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MULAH - Registration</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <main class="app-wrapper">
+        <section class="content-area">
+            <header class="brand-header">MULAH</header>
+            
+            <h2 class="section-heading">Registration</h2>
+            <p class="instruction-text">Please fill up your details.</p>
+
+            <form class="registration-form" id="regForm" novalidate>
+                <div class="field-container">
+                    <label class="field-label" for="fullName">Name</label>
+                    <input 
+                        type="text" 
+                        class="text-input" 
+                        id="fullName" 
+                        placeholder="Enter Name"
+                        aria-describedby="nameErrorMsg"
+                    >
+                    <span class="validation-error" id="nameErrorMsg">*Please insert a name.</span>
+                </div>
+
+                <div class="field-container">
+                    <label class="field-label">Birthday</label>
+                    <div class="date-fields">
+                        <input 
+                            type="text" 
+                            class="text-input date-part" 
+                            id="birthDay" 
+                            placeholder="DD" 
+                            maxlength="2"
+                            aria-label="Day"
+                        >
+                        <input 
+                            type="text" 
+                            class="text-input date-part" 
+                            id="birthMonth" 
+                            placeholder="MM" 
+                            maxlength="2"
+                            aria-label="Month"
+                        >
+                        <input 
+                            type="text" 
+                            class="text-input date-part" 
+                            id="birthYear" 
+                            placeholder="YYYY" 
+                            maxlength="4"
+                            aria-label="Year"
+                        >
+                    </div>
+                    <span class="validation-error" id="birthdayErrorMsg">*Please insert your birthday.</span>
+                </div>
+
+                <div class="field-container">
+                    <label class="field-label" for="emailAddress">Email</label>
+                    <input 
+                        type="email" 
+                        class="text-input" 
+                        id="emailAddress" 
+                        placeholder="Email Address"
+                        aria-describedby="emailErrorMsg"
+                    >
+                    <span class="validation-error" id="emailErrorMsg">*Please insert a valid email address.</span>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="skipEmail" class="checkbox-input">
+                        <label for="skipEmail" class="checkbox-label">No email address</label>
+                    </div>
+                </div>
+
+                <button type="button" class="submit-btn" id="continueBtn">Continue</button>
+            </form>
+        </section>
+
+        <footer class="page-footer">
+            Powered by <a href="https://www.mulahrewards.com/" target="_blank" rel="noopener">MulahRewards.com</a>
+        </footer>
+    </main>
+
+    <script>
+        const FormHandler = {
+            init() {
+                this.cacheElements();
+                this.attachEventListeners();
+            },
+
+            cacheElements() {
+                this.form = document.getElementById('regForm');
+                this.nameInput = document.getElementById('fullName');
+                this.dayInput = document.getElementById('birthDay');
+                this.monthInput = document.getElementById('birthMonth');
+                this.yearInput = document.getElementById('birthYear');
+                this.emailInput = document.getElementById('emailAddress');
+                this.skipEmailCheckbox = document.getElementById('skipEmail');
+                this.continueButton = document.getElementById('continueBtn');
+                
+                this.errors = {
+                    name: document.getElementById('nameErrorMsg'),
+                    birthday: document.getElementById('birthdayErrorMsg'),
+                    email: document.getElementById('emailErrorMsg')
+                };
+            },
+
+            attachEventListeners() {
+                [this.dayInput, this.monthInput, this.yearInput].forEach(field => {
+                    field.addEventListener('input', (e) => {
+                        e.target.value = e.target.value.replace(/\D/g, '');
+                    });
+                });
+
+                this.skipEmailCheckbox.addEventListener('change', () => {
+                    const isChecked = this.skipEmailCheckbox.checked;
+                    this.emailInput.disabled = isChecked;
+                    this.emailInput.style.backgroundColor = isChecked ? '#f5f5f5' : 'white';
+                    if (isChecked) {
+                        this.emailInput.value = '';
+                        this.hideError('email');
+                    }
+                });
+
+                this.continueButton.addEventListener('click', () => this.handleSubmit());
+            },
+
+            hideError(field) {
+                this.errors[field].classList.remove('visible');
+            },
+
+            showError(field) {
+                this.errors[field].classList.add('visible');
+            },
+
+            validateForm() {
+                let isValid = true;
+
+                const nameValue = this.nameInput.value.trim();
+                if (nameValue === '') {
+                    this.showError('name');
+                    isValid = false;
+                } else {
+                    this.hideError('name');
+                }
+
+                const day = this.dayInput.value;
+                const month = this.monthInput.value;
+                const year = this.yearInput.value;
+                
+                if (!day || !month || !year) {
+                    this.showError('birthday');
+                    isValid = false;
+                } else {
+                    this.hideError('birthday');
+                }
+
+                const emailValue = this.emailInput.value.trim();
+                const skipEmail = this.skipEmailCheckbox.checked;
+                
+                if (!skipEmail && (emailValue === '' || !emailValue.includes('@'))) {
+                    this.showError('email');
+                    isValid = false;
+                } else {
+                    this.hideError('email');
+                }
+
+                return isValid;
+            },
+
+            handleSubmit() {
+                if (!this.validateForm()) return;
+
+                const phoneNumber = sessionStorage.getItem('phone');
+                const birthdayFormatted = `${this.dayInput.value}/${this.monthInput.value}/${this.yearInput.value}`;
+                const emailValue = this.skipEmailCheckbox.checked ? 
+                    'No email provided' : 
+                    this.emailInput.value.trim();
+                
+                const userData = {
+                    name: this.nameInput.value.trim(),
+                    birthday: birthdayFormatted,
+                    email: emailValue
+                };
+                
+                localStorage.setItem('user_' + phoneNumber, JSON.stringify(userData));
+                
+                sessionStorage.setItem('name', userData.name);
+                sessionStorage.setItem('birthday', userData.birthday);
+                sessionStorage.setItem('email', userData.email);
+                
+                window.location.href = 'registered.html';
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => FormHandler.init());
+    </script>
+</body>
+</html>
